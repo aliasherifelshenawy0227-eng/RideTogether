@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideTogether - Ride Details & Booking</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Ride<span>Together</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="find.html">Find a ride</a>
+      <a href="offer.html">Offer a ride</a>
+      <a href="booking.html">My booking</a>
+      <a href="groups.html">Groups</a>
+      <a href="create-group.html">Create group</a>
+      <a href="trust.html">Safety</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main>
+  <a href="find.html" class="muted">← Back to rides</a>
+  <h1 style="margin-top:.5rem">Ride details / Booking</h1>
+  <p class="subtitle">Check the driver and the route on the live map, then request your seat.</p>
+
+  <section id="unavailable" class="card empty hidden">
+    <h2>This ride is not available</h2>
+    <p>It may have been cancelled by the driver, or the link is wrong.</p>
+    <p style="margin-top:1rem"><a href="find.html" class="btn">Find another ride</a></p>
+  </section>
+
+  <div id="bookingContent">
+    <section class="card row" id="driverCard"></section>
+
+    <section class="card">
+      <h2>Journey route</h2>
+      <div class="route" id="routeText"></div>
+      <div id="routeMap" class="map"></div>
+      <p id="routeInfo" class="map-info"></p>
+    </section>
+
+    <section class="card">
+      <h2>Weather at departure</h2>
+      <div id="weatherBox"></div>
+    </section>
+
+    <section class="card" id="requestSection">
+      <h2>Date &amp; available seats</h2>
+      <div class="meta" id="rideMeta"></div>
+
+      <label for="seatsWanted">Seats to request</label>
+      <select id="seatsWanted" style="max-width:200px"></select>
+      <p>Total contribution: <strong id="total"></strong></p>
+
+      <div class="row" style="margin-top:1rem">
+        <button id="requestBtn" class="btn">Request seat</button>
+        <button id="cancelBtn" class="btn btn-danger hidden">Cancel request</button>
+      </div>
+      <p id="bookingMessage" class="message hidden"></p>
+
+      <div id="statusBox" class="hidden" style="margin-top:1.25rem">
+        <p>Request status: <span id="statusBadge" class="badge pending">Pending</span></p>
+        <div class="card" id="driverActions" style="margin-top:1rem; background:#fafafa">
+          <p class="muted">Driver actions (demo: what the driver would do)</p>
+          <div class="row">
+            <button id="acceptBtn" class="btn btn-small">Accept</button>
+            <button id="declineBtn" class="btn btn-danger btn-small">Decline</button>
+          </div>
+        </div>
+        <p id="nextStep" class="message success hidden">Your seat is confirmed. Follow your trip on the <a href="trust.html">Safety</a> page.</p>
+      </div>
+    </section>
+  </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>RideTogether · Team 20 · BINF 301 ICA, GIU · <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="map.js"></script>
+  <script src="weather.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>
