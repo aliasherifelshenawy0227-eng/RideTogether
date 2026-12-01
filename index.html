@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideTogether - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Ride<span>Together</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="find.html">Find a ride</a>
+      <a href="offer.html">Offer a ride</a>
+      <a href="booking.html">My booking</a>
+      <a href="groups.html">Groups</a>
+      <a href="create-group.html">Create group</a>
+      <a href="trust.html">Safety</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="hero">
+    <h1 id="greeting">Same direction. Shared journey. Lower cost.</h1>
+    <p>RideTogether connects people in Cairo who drive the same route, so you can share seats, split costs and travel with people you trust.</p>
+    <div class="row">
+      <a href="find.html" class="btn btn-light">Find a ride</a>
+      <a href="offer.html" class="btn btn-outline">Offer a ride</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Where are you going?</h2>
+    <form id="searchForm" novalidate>
+      <div class="form-row">
+        <div>
+          <label for="from">Leaving from</label>
+          <input id="from" list="places" placeholder="e.g. Maadi">
+        </div>
+        <div>
+          <label for="to">Going to</label>
+          <input id="to" list="places" placeholder="e.g. New Cairo">
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label for="date">Date</label>
+          <input id="date" type="date">
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button type="button" id="swapBtn" class="btn btn-outline" style="width:100%">⇅ Swap from / to</button>
+        </div>
+      </div>
+      <button type="submit" class="btn">Search rides</button>
+      <p id="searchMessage" class="message error hidden"></p>
+    </form>
+    <datalist id="places"></datalist>
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <div class="row between"><h2>My upcoming trips</h2><a class="muted" href="booking.html">See booking</a></div>
+      <div id="tripsList"></div>
+    </section>
+    <section class="card">
+      <div class="row between"><h2>My recurring groups</h2><a class="muted" href="groups.html">All groups</a></div>
+      <div id="groupsList"></div>
+    </section>
+  </div>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="grid-3">
+      <a href="find.html" class="card hoverable" style="text-decoration:none">
+        <h3>1. Find</h3><p class="muted">Search rides on your route and filter by time, seats and cost.</p>
+      </a>
+      <a href="booking.html" class="card hoverable" style="text-decoration:none">
+        <h3>2. Request</h3><p class="muted">Send a seat request and see the route on a live map.</p>
+      </a>
+      <a href="trust.html" class="card hoverable" style="text-decoration:none">
+        <h3>3. Ride safely</h3><p class="muted">Share trip details, follow the trip status and report concerns.</p>
+      </a>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>RideTogether · Team 20 · BINF 301 ICA, GIU · <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>
