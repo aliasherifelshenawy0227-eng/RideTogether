@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideTogether - Trust & Trip Safety</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Ride<span>Together</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="find.html">Find a ride</a>
+      <a href="offer.html">Offer a ride</a>
+      <a href="booking.html">My booking</a>
+      <a href="groups.html">Groups</a>
+      <a href="create-group.html">Create group</a>
+      <a href="trust.html">Safety</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main>
+  <h1>Trust &amp; trip safety</h1>
+  <p class="subtitle">Check who you ride with, share your trip, and tell us if something is wrong.</p>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="summary">Trip summary</button>
+    <button class="tab" data-tab="driver">Driver profile</button>
+    <button class="tab" data-tab="status">Trip status</button>
+  </div>
+
+  <section class="card">
+    <div class="tab-panel active" id="tab-summary">
+      <h2>Before &amp; during the trip</h2>
+      <div id="tripSummary"></div>
+      <div class="row" style="margin-top:1rem">
+        <button id="shareBtn" class="btn btn-outline">Share trip details</button>
+        <button id="helpBtn" class="btn btn-danger">Help / Emergency info</button>
+      </div>
+      <p id="shareMessage" class="message success hidden"></p>
+      <div id="helpBox" class="message error hidden">
+        <strong>Emergency numbers in Egypt</strong><br>
+        🚓 Police: <a href="tel:122">122</a> · 🚑 Ambulance: <a href="tel:123">123</a> · 🚒 Fire: <a href="tel:180">180</a><br>
+        If you feel unsafe, ask the driver to stop in a public place and call for help.
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-driver">
+      <h2>Driver profile</h2>
+      <div id="driverProfile"></div>
+    </div>
+
+    <div class="tab-panel" id="tab-status">
+      <h2>Trip status</h2>
+      <div class="steps" id="steps"></div>
+      <p id="statusText" class="muted"></p>
+      <div class="row" style="margin-top:1rem">
+        <button id="nextStatusBtn" class="btn">Next status</button>
+        <button id="resetStatusBtn" class="btn btn-outline">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Report a concern</h2>
+    <form id="reportForm" novalidate>
+      <label for="category">Category</label>
+      <select id="category">
+        <option value="">Choose a category…</option>
+        <option>Unsafe driving</option>
+        <option>Inappropriate behaviour</option>
+        <option>Driver did not show up</option>
+        <option>Profile looks fake</option>
+        <option>Payment problem</option>
+        <option>Other</option>
+      </select>
+      <label for="description">Description <span class="muted" id="charCount">(0 / 300)</span></label>
+      <textarea id="description" maxlength="300" placeholder="Provide details…"></textarea>
+      <button type="submit" class="btn">Submit report</button>
+      <p id="reportMessage" class="message hidden"></p>
+    </form>
+    <div id="reportList" style="margin-top:1rem"></div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>RideTogether · Team 20 · BINF 301 ICA, GIU · <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script src="trust.js"></script>
+</body>
+</html>
