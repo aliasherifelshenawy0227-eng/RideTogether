@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideTogether - My Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Ride<span>Together</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="find.html">Find a ride</a>
+      <a href="offer.html">Offer a ride</a>
+      <a href="booking.html">My booking</a>
+      <a href="groups.html">Groups</a>
+      <a href="create-group.html">Create group</a>
+      <a href="trust.html">Safety</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main>
+  <h1>My Profile</h1>
+  <p class="subtitle">Your account details and usual commute help us match you with the right rides.</p>
+
+  <form id="profileForm" novalidate>
+    <section class="card">
+      <h2>Account</h2>
+      <div class="row" style="align-items:flex-start; gap:1.5rem">
+        <div class="avatar big" id="avatar">?</div>
+        <div style="flex:1; min-width:220px">
+          <label for="name">Full name</label>
+          <input id="name" placeholder="Full name">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="name@student.giu-uni.de">
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" placeholder="01xxxxxxxxx" maxlength="11">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Usual commute</h2>
+      <div class="form-row">
+        <div>
+          <label for="commuteFrom">From</label>
+          <input id="commuteFrom" list="places" placeholder="e.g. Maadi">
+        </div>
+        <div>
+          <label for="commuteTo">To</label>
+          <input id="commuteTo" list="places" placeholder="e.g. New Cairo">
+        </div>
+      </div>
+      <label>Days</label>
+      <div class="chips" id="dayChips">
+        <button type="button" class="chip" data-day="Sat">Sat</button>
+        <button type="button" class="chip" data-day="Sun">Sun</button>
+        <button type="button" class="chip" data-day="Mon">Mon</button>
+        <button type="button" class="chip" data-day="Tue">Tue</button>
+        <button type="button" class="chip" data-day="Wed">Wed</button>
+        <button type="button" class="chip" data-day="Thu">Thu</button>
+        <button type="button" class="chip" data-day="Fri">Fri</button>
+      </div>
+      <p class="muted" id="daysSummary">No days selected</p>
+      <label for="commuteTime" style="margin-top:1rem">Time</label>
+      <input id="commuteTime" type="time">
+    </section>
+
+    <button type="submit" class="btn">Save changes</button>
+    <p id="profileMessage" class="message hidden"></p>
+  </form>
+  <datalist id="places"></datalist>
+  </main>
+
+  <footer class="site-footer">
+    <p>RideTogether · Team 20 · BINF 301 ICA, GIU · <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>
