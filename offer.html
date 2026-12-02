@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideTogether - Offer a Ride</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Ride<span>Together</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="find.html">Find a ride</a>
+      <a href="offer.html">Offer a ride</a>
+      <a href="booking.html">My booking</a>
+      <a href="groups.html">Groups</a>
+      <a href="create-group.html">Create group</a>
+      <a href="trust.html">Safety</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main>
+  <h1>Offer a ride</h1>
+  <p class="subtitle">Driving somewhere? Share your empty seats and split the cost.</p>
+
+  <form id="offerForm" novalidate>
+    <section class="card">
+      <h2>Route</h2>
+      <label for="start">Starting point</label>
+      <input id="start" list="places" placeholder="Enter starting point">
+      <label for="destination">Destination</label>
+      <input id="destination" list="places" placeholder="Enter destination">
+      <div class="form-row">
+        <div>
+          <label for="date">Date</label>
+          <input id="date" type="date">
+        </div>
+        <div>
+          <label for="time">Time</label>
+          <input id="time" type="time">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Seats &amp; cost</h2>
+      <label>Available seats</label>
+      <div class="stepper">
+        <button type="button" id="minusSeat" aria-label="One seat less">−</button>
+        <span id="seatCount">1</span>
+        <button type="button" id="plusSeat" aria-label="One seat more">+</button>
+      </div>
+      <label for="cost">Cost contribution per seat (EGP)</label>
+      <input id="cost" type="number" min="0" placeholder="e.g. 100">
+      <label>Repeat?</label>
+      <div class="chips" id="repeatChips">
+        <button type="button" class="chip selected" data-repeat="No">No</button>
+        <button type="button" class="chip" data-repeat="Weekly">Weekly</button>
+      </div>
+      <p class="muted hidden" id="repeatNote">This ride will be repeated every week on the same day and time.</p>
+    </section>
+
+    <div class="row">
+      <button type="button" id="previewBtn" class="btn btn-outline">Preview journey</button>
+      <button type="submit" class="btn" id="publishBtn">Publish ride</button>
+      <button type="button" class="btn btn-danger hidden" id="cancelEditBtn">Stop editing</button>
+    </div>
+    <p id="offerMessage" class="message hidden"></p>
+  </form>
+  <datalist id="places"></datalist>
+
+  <section class="card hidden" id="previewCard" style="margin-top:1.5rem">
+    <h2>Journey preview</h2>
+    <div id="previewText"></div>
+    <div id="previewMap" class="map"></div>
+    <p id="previewInfo" class="map-info"></p>
+  </section>
+
+  <section class="card" style="margin-top:1.5rem">
+    <h2>My published rides</h2>
+    <div id="myRidesList"></div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>RideTogether · Team 20 · BINF 301 ICA, GIU · <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="map.js"></script>
+  <script src="offer.js"></script>
+</body>
+</html>
