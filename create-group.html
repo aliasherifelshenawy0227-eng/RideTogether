@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideTogether - Create a Group</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Ride<span>Together</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="find.html">Find a ride</a>
+      <a href="offer.html">Offer a ride</a>
+      <a href="booking.html">My booking</a>
+      <a href="groups.html">Groups</a>
+      <a href="create-group.html">Create group</a>
+      <a href="trust.html">Safety</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main>
+  <a href="groups.html" class="muted">← Back to groups</a>
+  <h1 style="margin-top:.5rem">Create a commute group</h1>
+  <p class="subtitle">Set up a group that rides the same route on the same days every week.</p>
+
+  <div class="grid-2">
+    <form id="groupForm" class="card" novalidate>
+      <label for="groupName">Group name</label>
+      <input id="groupName" placeholder="e.g. Maadi morning crew" maxlength="40">
+
+      <div class="form-row">
+        <div>
+          <label for="from">From</label>
+          <input id="from" list="places" placeholder="e.g. Maadi">
+        </div>
+        <div>
+          <label for="to">To</label>
+          <input id="to" list="places" placeholder="e.g. New Cairo">
+        </div>
+      </div>
+
+      <label>Repeat on</label>
+      <div class="chips" id="dayChips">
+        <button type="button" class="chip" data-day="Sat">Sat</button>
+        <button type="button" class="chip" data-day="Sun">Sun</button>
+        <button type="button" class="chip" data-day="Mon">Mon</button>
+        <button type="button" class="chip" data-day="Tue">Tue</button>
+        <button type="button" class="chip" data-day="Wed">Wed</button>
+        <button type="button" class="chip" data-day="Thu">Thu</button>
+        <button type="button" class="chip" data-day="Fri">Fri</button>
+      </div>
+
+      <label for="time">Departure time</label>
+      <input id="time" type="time">
+
+      <label for="maxMembers">Maximum members: <span id="maxValue">6</span></label>
+      <input id="maxMembers" type="range" min="2" max="15" value="6">
+
+      <label for="description">Description (optional)</label>
+      <textarea id="description" maxlength="150" placeholder="Rules, meeting point, etc."></textarea>
+
+      <button type="submit" class="btn">Create group</button>
+      <p id="groupMessage" class="message hidden"></p>
+    </form>
+
+    <section>
+      <h2>Preview</h2>
+      <div class="card hoverable" id="preview"></div>
+      <p class="muted">This is how other commuters will see your group on the Groups page.</p>
+    </section>
+  </div>
+  <datalist id="places"></datalist>
+  </main>
+
+  <footer class="site-footer">
+    <p>RideTogether · Team 20 · BINF 301 ICA, GIU · <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script src="create-group.js"></script>
+</body>
+</html>
