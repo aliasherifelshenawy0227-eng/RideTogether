@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideTogether - Find a Ride</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Ride<span>Together</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="find.html">Find a ride</a>
+      <a href="offer.html">Offer a ride</a>
+      <a href="booking.html">My booking</a>
+      <a href="groups.html">Groups</a>
+      <a href="create-group.html">Create group</a>
+      <a href="trust.html">Safety</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main>
+  <h1>Find a ride</h1>
+  <p class="subtitle">Results update as you type and change the filters.</p>
+
+  <section class="card">
+    <h2>Search route</h2>
+    <div class="form-row">
+      <div>
+        <label for="from">From</label>
+        <input id="from" list="places" placeholder="Enter origin">
+      </div>
+      <div>
+        <label for="to">To</label>
+        <input id="to" list="places" placeholder="Enter destination">
+      </div>
+    </div>
+    <label for="date">Date</label>
+    <input id="date" type="date">
+    <p id="hint" class="message info hidden" style="margin:0 0 1rem">Enter both an origin and a destination to see rides on your route. For now, all rides are shown.</p>
+
+    <h3>Filters</h3>
+    <div class="grid-3">
+      <div>
+        <label for="timeFilter">Departure time</label>
+        <select id="timeFilter">
+          <option value="any">Any time</option>
+          <option value="morning">Morning (before 12 PM)</option>
+          <option value="afternoon">Afternoon (12–5 PM)</option>
+          <option value="evening">Evening (after 5 PM)</option>
+        </select>
+      </div>
+      <div>
+        <label for="seatsFilter">Seats needed</label>
+        <select id="seatsFilter">
+          <option value="1">1+</option>
+          <option value="2">2+</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+        </select>
+      </div>
+      <div>
+        <label for="costFilter">Max cost: <span id="costValue">EGP 250</span></label>
+        <input id="costFilter" type="range" min="50" max="250" step="10" value="250">
+      </div>
+    </div>
+    <button type="button" id="clearBtn" class="btn btn-outline btn-small">Clear search</button>
+  </section>
+  <datalist id="places"></datalist>
+
+  <section class="card hidden" id="mapCard">
+    <h2>Your route</h2>
+    <div id="findMap" class="map"></div>
+    <p id="findMapInfo" class="map-info"></p>
+  </section>
+
+  <div class="row between">
+    <h2>Matching rides</h2>
+    <span class="badge" id="resultCount"></span>
+  </div>
+  <div id="results"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>RideTogether · Team 20 · BINF 301 ICA, GIU · <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="map.js"></script>
+  <script src="find.js"></script>
+</body>
+</html>
