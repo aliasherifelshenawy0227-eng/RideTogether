@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideTogether - Recurring Groups</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Ride<span>Together</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="find.html">Find a ride</a>
+      <a href="offer.html">Offer a ride</a>
+      <a href="booking.html">My booking</a>
+      <a href="groups.html">Groups</a>
+      <a href="create-group.html">Create group</a>
+      <a href="trust.html">Safety</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main>
+  <div class="row between">
+    <div>
+      <h1>Recurring commute groups</h1>
+      <p class="subtitle">Join a group that drives your route on the same days every week.</p>
+    </div>
+    <a href="create-group.html" class="btn">+ Create a group</a>
+  </div>
+
+  <section class="card">
+    <h2>Search &amp; filter</h2>
+    <label for="search">Search route or group name</label>
+    <input id="search" placeholder="e.g. Maadi">
+    <label>Days</label>
+    <div class="chips" id="dayFilter">
+      <button type="button" class="chip selected" data-filter="all">All</button>
+      <button type="button" class="chip" data-filter="weekdays">Weekdays</button>
+      <button type="button" class="chip" data-filter="weekend">Weekend</button>
+    </div>
+    <label class="row" style="font-weight:normal">
+      <input type="checkbox" id="openOnly"> Only groups with free places
+    </label>
+  </section>
+
+  <p id="groupMessage" class="message error hidden"></p>
+  <h2>Groups <span class="badge" id="groupCount"></span></h2>
+  <div class="grid-2" id="groupList"></div>
+
+  <h2 style="margin-top:1rem">My groups</h2>
+  <div class="grid-2" id="myGroupList"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>RideTogether · Team 20 · BINF 301 ICA, GIU · <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script src="groups.js"></script>
+</body>
+</html>
